@@ -1,7 +1,7 @@
 {
   "name": "maternal-mortality",
   "title": "Maternal mortality ratio by country since 1985",
-  "description": "The world's maternal mortality ratio fell by more than half between 1985 and 2023, from about 460 to 197 deaths per 100,000 live births, but in WHO's African region women still die in pregnancy and childbirth at 40 times the rate in Europe. Maternal deaths per 100,000 live births for 195 countries, the six WHO regions and the world, every year since 1985, with uncertainty ranges, from the UN inter-agency estimates published by WHO.",
+  "description": "The world's maternal mortality ratio fell by 40% between 2000 and 2023, from 328 to 197 deaths per 100,000 live births, but in WHO's African region women still die in pregnancy and childbirth at 40 times the rate in Europe. Maternal deaths per 100,000 live births for 195 countries and areas, the six WHO regions and the world, every year since 1985, with uncertainty ranges, from the UN inter-agency estimates published by WHO.",
   "keywords": [
     "maternal mortality ratio",
     "maternal mortality by country",
@@ -15,7 +15,7 @@
     {
       "name": "CC-BY-4.0",
       "path": "https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions",
-      "title": "Package licence chosen by the publisher; WHO's terms govern the data: WHO grants a royalty-free, non-exclusive licence to use, reproduce and extract the data, not for sale or commercial promotion, with attribution 'World Health Organization, Global Health Observatory, Maternal mortality ratio (MDG_0000000026), accessed 19 December 2026' (WHO data terms and conditions)."
+      "title": "Package licence chosen by the publisher; WHO's terms govern the data: WHO grants a royalty-free, worldwide, non-exclusive licence to use, reproduce and extract the data in other products for public health purposes, not for or in conjunction with the promotion of a commercial enterprise, with attribution 'World Health Organization, Global Health Observatory, Maternal mortality ratio (MDG_0000000026), accessed 19 December 2026' (WHO data terms and conditions)."
     }
   ],
   "sources": [
@@ -168,8 +168,8 @@
   "views": [
     {
       "name": "world-mmr",
-      "title": "The world's maternal mortality ratio has fallen by more than half since 1985",
-      "description": "Maternal deaths per 100,000 live births, world, 1985-2023, with the 80% uncertainty range. About 460 in 1985, 328 in 2000 and 197 in 2023; the 2021 rise to 242 came with COVID-19.",
+      "title": "The world's maternal mortality ratio has fallen by 40% since 2000",
+      "description": "Maternal deaths per 100,000 live births, world, 2000-2023, with the 80% uncertainty range: 328 in 2000, 197 in 2023. The 2021 rise to 242 came during the COVID-19 pandemic.",
       "resources": [
         "regions"
       ],
@@ -179,7 +179,7 @@
         "height": 320,
         "transform": [
           {
-            "filter": "datum.region_code == 'WORLD'"
+            "filter": "datum.region_code == 'WORLD' && toNumber(datum.year) >= 2000"
           },
           {
             "calculate": "toNumber(datum.mmr)",
