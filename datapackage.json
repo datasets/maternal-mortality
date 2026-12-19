@@ -198,8 +198,8 @@
           {
             "mark": {
               "type": "area",
-              "color": "#be185d",
-              "opacity": 0.15
+              "color": "#111827",
+              "opacity": 0.08
             },
             "encoding": {
               "x": {
@@ -222,8 +222,8 @@
           {
             "mark": {
               "type": "line",
-              "color": "#be185d",
-              "strokeWidth": 2.5
+              "color": "#111827",
+              "strokeWidth": 1.5
             },
             "encoding": {
               "x": {
