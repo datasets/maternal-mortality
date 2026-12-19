@@ -1,0 +1,24 @@
+{
+  "retrieved": "2026-12-19",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "mmr.json",
+      "url": "https://ghoapi.azureedge.net/api/MDG_0000000026",
+      "bytes": 4611703,
+      "sha256": "2be799f73aaf98c0144ee7ef1ee3bce28678dedd001010bd5a5a6d9f946981b7"
+    },
+    {
+      "name": "countries.json",
+      "url": "https://ghoapi.azureedge.net/api/DIMENSION/COUNTRY/DimensionValues",
+      "bytes": 31019,
+      "sha256": "4e4d44b5f86eaaf3d244b2c0338c78fee3c932437c43575f56a20f54ac13b072"
+    },
+    {
+      "name": "regions.json",
+      "url": "https://ghoapi.azureedge.net/api/DIMENSION/REGION/DimensionValues",
+      "bytes": 6383,
+      "sha256": "22083d817c9cf195c507ba9b1f4ccb6e2af3afcecc6ec263b263d1ca9f2ef652"
+    }
+  ]
+}

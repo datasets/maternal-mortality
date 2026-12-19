@@ -1,0 +1,272 @@
+{
+  "name": "maternal-mortality",
+  "title": "Maternal mortality ratio by country since 1985",
+  "description": "The world's maternal mortality ratio fell by more than half between 1985 and 2023, from about 460 to 197 deaths per 100,000 live births, but in WHO's African region women still die in pregnancy and childbirth at 40 times the rate in Europe. Maternal deaths per 100,000 live births for 195 countries, the six WHO regions and the world, every year since 1985, with uncertainty ranges, from the UN inter-agency estimates published by WHO.",
+  "keywords": [
+    "maternal mortality ratio",
+    "maternal mortality by country",
+    "maternal deaths per 100000 live births",
+    "who maternal mortality",
+    "mmeig estimates",
+    "maternal mortality trends",
+    "sdg 3.1"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions",
+      "title": "Package licence chosen by the publisher; WHO's terms govern the data: WHO grants a royalty-free, non-exclusive licence to use, reproduce and extract the data, not for sale or commercial promotion, with attribution 'World Health Organization, Global Health Observatory, Maternal mortality ratio (MDG_0000000026), accessed 19 December 2026' (WHO data terms and conditions)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "World Health Organization, Global Health Observatory, indicator MDG_0000000026 'Maternal mortality ratio (per 100 000 live births)': estimates by WHO, UNICEF, UNFPA, World Bank Group and UNDESA/Population Division (MMEIG), 2025 round, published 10 April 2025",
+      "path": "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/maternal-mortality-ratio-(per-100-000-live-births)"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 900,
+    "gate": {
+      "minRows": 7500,
+      "key": [
+        "country_code",
+        "year"
+      ],
+      "maxKeyLoss": 0.01,
+      "resources": {
+        "data/regions.csv": {
+          "minRows": 270,
+          "key": [
+            "region_code",
+            "year"
+          ]
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/maternal-mortality.csv",
+      "name": "maternal-mortality-by-country",
+      "title": "Maternal mortality ratio by country and year",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "country_code",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country_code",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 code."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or area name as WHO gives it."
+          },
+          {
+            "name": "who_region",
+            "type": "string",
+            "description": "WHO region."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "mmr",
+            "type": "number",
+            "description": "Maternal mortality ratio: maternal deaths per 100,000 live births, in the country (MMEIG estimate, one decimal).",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "mmr_low",
+            "type": "number",
+            "description": "Lower bound of the estimate's 80% uncertainty interval.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "mmr_high",
+            "type": "number",
+            "description": "Upper bound of the estimate's 80% uncertainty interval.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/regions.csv",
+      "name": "regions",
+      "title": "Maternal mortality ratio for WHO regions and the world",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "region_code",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "region_code",
+            "type": "string",
+            "description": "WHO region code (AFR, AMR, EMR, EUR, SEAR, WPR) or WORLD."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "WHO region, or World."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year."
+          },
+          {
+            "name": "mmr",
+            "type": "number",
+            "description": "Maternal mortality ratio: maternal deaths per 100,000 live births, in the region (MMEIG estimate, one decimal).",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "mmr_low",
+            "type": "number",
+            "description": "Lower bound of the estimate's 80% uncertainty interval.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "mmr_high",
+            "type": "number",
+            "description": "Upper bound of the estimate's 80% uncertainty interval.",
+            "constraints": {
+              "minimum": 0
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "world-mmr",
+      "title": "The world's maternal mortality ratio has fallen by more than half since 1985",
+      "description": "Maternal deaths per 100,000 live births, world, 1985-2023, with the 80% uncertainty range. About 460 in 1985, 328 in 2000 and 197 in 2023; the 2021 rise to 242 came with COVID-19.",
+      "resources": [
+        "regions"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.region_code == 'WORLD'"
+          },
+          {
+            "calculate": "toNumber(datum.mmr)",
+            "as": "v"
+          },
+          {
+            "calculate": "toNumber(datum.mmr_low)",
+            "as": "lo"
+          },
+          {
+            "calculate": "toNumber(datum.mmr_high)",
+            "as": "hi"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "area",
+              "color": "#be185d",
+              "opacity": 0.15
+            },
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative",
+                "title": null,
+                "axis": {
+                  "format": "d"
+                }
+              },
+              "y": {
+                "field": "lo",
+                "type": "quantitative"
+              },
+              "y2": {
+                "field": "hi"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "color": "#be185d",
+              "strokeWidth": 2.5
+            },
+            "encoding": {
+              "x": {
+                "field": "year",
+                "type": "quantitative",
+                "title": null,
+                "axis": {
+                  "format": "d"
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "title": "Deaths per 100,000 live births",
+                "scale": {
+                  "zero": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "year",
+                  "title": "Year"
+                },
+                {
+                  "field": "v",
+                  "title": "Deaths per 100,000 live births",
+                  "format": ".0f"
+                },
+                {
+                  "field": "lo",
+                  "title": "Low",
+                  "format": ".0f"
+                },
+                {
+                  "field": "hi",
+                  "title": "High",
+                  "format": ".0f"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
